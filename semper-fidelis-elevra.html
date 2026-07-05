@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Semper Fidelis × Elevra Digital — Growth Transformation Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04060c;
+    --bg-2:#070c17;
+    --panel:rgba(255,255,255,0.035);
+    --panel-strong:rgba(255,255,255,0.06);
+    --border:rgba(255,255,255,0.09);
+    --border-soft:rgba(255,255,255,0.06);
+    --white:#f3f6fb;
+    --muted:#8d97ac;
+    --muted-2:#5c6579;
+    --accent:#4ea8ff;
+    --accent-2:#7fe0d6;
+    --accent-glow:rgba(78,168,255,0.35);
+    --danger-soft:rgba(255,255,255,0.05);
+    --font-display:'Space Grotesk', 'Inter', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --nav-h:76px;
+    --edge: clamp(20px, 6vw, 64px);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--white);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  ::selection{ background:var(--accent-glow); color:#fff; }
+
+  h1,h2,h3,h4{ font-family:var(--font-display); margin:0; font-weight:600; letter-spacing:-0.01em; }
+  p{ margin:0; }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:clamp(11px,2.6vw,13px);
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent-2);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px;
+    background:var(--accent-2);
+    display:inline-block;
+    flex:0 0 auto;
+  }
+
+  /* ---------- Scroll container ---------- */
+  #deck{
+    height:100vh;
+    height:100dvh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  .slide{
+    position:relative;
+    min-height:100vh;
+    min-height:100dvh;
+    width:100%;
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding: calc(var(--edge) + env(safe-area-inset-top)) var(--edge) calc(var(--nav-h) + 28px + env(safe-area-inset-bottom));
+    border-bottom:1px solid var(--border-soft);
+    overflow:hidden;
+  }
+
+  .slide-inner{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+  }
+
+  /* ambient background */
+  .ambient{
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(60% 50% at 82% 8%, rgba(78,168,255,0.10), transparent 60%),
+      radial-gradient(50% 40% at 10% 95%, rgba(127,224,214,0.06), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+  .grid-lines{
+    position:absolute; inset:0; z-index:1; pointer-events:none; opacity:0.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(80% 70% at 50% 30%, black, transparent 90%);
+  }
+
+  .kicker-num{
+    font-family:var(--font-mono);
+    color:var(--muted-2);
+    font-size:12px;
+    letter-spacing:0.1em;
+  }
+
+  .reveal{
+    opacity:0; transform:translateY(22px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .slide.in-view .reveal{ opacity:1; transform:translateY(0); }
+  .reveal.d1{ transition-delay:.05s; }
+  .reveal.d2{ transition-delay:.15s; }
+  .reveal.d3{ transition-delay:.25s; }
+  .reveal.d4{ transition-delay:.35s; }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ transition:none; opacity:1; transform:none; }
+  }
+
+  /* ---------- Typography scale ---------- */
+  .title-xl{
+    font-size:clamp(30px, 6.4vw, 64px);
+    line-height:1.06;
+    letter-spacing:-0.02em;
+  }
+  .title-lg{
+    font-size:clamp(24px, 4.6vw, 42px);
+    line-height:1.12;
+  }
+  .title-md{
+    font-size:clamp(19px, 3.2vw, 26px);
+    line-height:1.25;
+  }
+  .lede{
+    font-size:clamp(15px, 2.4vw, 19px);
+    line-height:1.55;
+    color:var(--muted);
+    font-weight:400;
+    max-width:640px;
+  }
+  .accent-text{ color:var(--accent-2); }
+
+  /* ---------- Panels / cards ---------- */
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:clamp(18px,3vw,28px);
+    backdrop-filter:blur(6px);
+  }
+  .panel-strong{ background:var(--panel-strong); }
+
+  .chip{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--white);
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--border);
+    padding:8px 14px;
+    border-radius:100px;
+    white-space:nowrap;
+  }
+  .chip .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent-2); flex:0 0 auto; }
+
+  .check-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+    margin-top:20px;
+  }
+  @media (min-width:640px){ .check-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:1000px){ .check-grid{ grid-template-columns:repeat(3,1fr); } }
+
+  .check-item{
+    display:flex; align-items:center; gap:12px;
+    padding:14px 16px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--panel);
+    font-size:14px;
+  }
+  .check-item svg{ flex:0 0 auto; width:18px; height:18px; color:var(--accent-2); }
+
+  .stat-grid{
+    display:grid; grid-template-columns:1fr; gap:12px; margin-top:22px;
+  }
+  @media (min-width:640px){ .stat-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:1000px){ .stat-grid{ grid-template-columns:repeat(3,1fr); } }
+  .stat-card{
+    border:1px solid var(--border); border-radius:14px; padding:18px;
+    background:var(--panel);
+  }
+  .stat-card .label{ font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; color:var(--muted-2); text-transform:uppercase; }
+  .stat-card .value{ font-family:var(--font-display); font-size:clamp(18px,2.6vw,22px); margin-top:6px; color:var(--white); }
+
+  /* ---------- Flow diagram (signature element) ---------- */
+  .flow{
+    display:flex; flex-direction:column; gap:0;
+    margin-top:24px;
+  }
+  .flow-node{
+    display:flex; align-items:center; gap:16px;
+    padding:14px 18px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:var(--panel);
+    position:relative;
+  }
+  .flow-node .idx{
+    font-family:var(--font-mono);
+    font-size:12px; color:var(--accent-2);
+    border:1px solid var(--border);
+    border-radius:50%;
+    width:30px; height:30px;
+    display:flex; align-items:center; justify-content:center;
+    flex:0 0 auto;
+  }
+  .flow-node .txt{ font-size:14.5px; color:var(--white); }
+  .flow-connector{
+    width:1px; height:22px;
+    background:linear-gradient(180deg, var(--accent-glow), transparent);
+    margin-left:33px;
+  }
+  @media (min-width:900px){
+    .flow.horizontal{
+      flex-direction:row; align-items:stretch; gap:0;
+    }
+    .flow.horizontal .flow-node{ flex:1; flex-direction:column; text-align:center; gap:10px; }
+    .flow.horizontal .flow-connector{
+      width:auto; height:1px; flex:0 0 26px; margin:auto 0;
+      background:linear-gradient(90deg, var(--accent-glow), transparent);
+    }
+  }
+
+  /* ---------- Nav bar ---------- */
+  #navbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px;
+    padding:14px var(--edge) calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg, transparent, rgba(4,6,12,0.92) 30%);
+    backdrop-filter:blur(10px);
+  }
+  .brand-mini{
+    font-family:var(--font-display);
+    font-size:13px; letter-spacing:0.12em;
+    color:var(--white); opacity:0.8;
+    display:flex; align-items:center; gap:8px;
+    white-space:nowrap;
+  }
+  .brand-mini .sq{ width:7px; height:7px; background:var(--accent); border-radius:2px; flex:0 0 auto; }
+
+  .track-wrap{
+    flex:1; display:flex; align-items:center; gap:12px; min-width:0;
+  }
+  .track{
+    flex:1; height:2px; background:rgba(255,255,255,0.08); border-radius:2px; overflow:hidden; min-width:40px;
+  }
+  .track-fill{
+    height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition:width .35s ease;
+  }
+  .counter{
+    font-family:var(--font-mono); font-size:12px; color:var(--muted); white-space:nowrap;
+  }
+  .counter b{ color:var(--white); font-weight:500; }
+
+  .nav-btns{ display:flex; gap:8px; flex:0 0 auto; }
+  .nav-btn{
+    width:44px; height:44px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,0.03);
+    color:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:background .2s ease, border-color .2s ease, opacity .2s ease;
+  }
+  .nav-btn:hover{ background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2); }
+  .nav-btn:disabled{ opacity:0.25; pointer-events:none; }
+  .nav-btn svg{ width:16px; height:16px; }
+
+  /* desktop dot rail */
+  #dotrail{
+    position:fixed; right:22px; top:50%; transform:translateY(-50%);
+    z-index:45; display:none; flex-direction:column; gap:10px;
+  }
+  @media (min-width:1024px){ #dotrail{ display:flex; } }
+  .dotrail-btn{
+    width:9px; height:9px; border-radius:50%;
+    background:rgba(255,255,255,0.18);
+    border:none; cursor:pointer; padding:0;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .dotrail-btn.active{ background:var(--accent-2); transform:scale(1.4); }
+
+  @media (min-width:1024px){ .slide{ padding-right:calc(var(--edge) + 26px); } }
+
+  /* ---------- Utility layout ---------- */
+  .two-col{ display:grid; grid-template-columns:1fr; gap:16px; margin-top:22px; }
+  @media (min-width:820px){ .two-col{ grid-template-columns:1fr 1fr; gap:20px; } }
+
+  .col-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .col-list li{
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:14px; color:var(--white);
+    padding:10px 0; border-bottom:1px dashed var(--border-soft);
+  }
+  .col-list li:last-child{ border-bottom:none; }
+  .col-list.before li::before{ content:"—"; color:var(--muted-2); }
+  .col-list.after li::before{ content:"→"; color:var(--accent-2); }
+
+  .panel-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;
+  }
+  .panel-head h3{ font-size:clamp(15px,2vw,17px); }
+  .panel-head .tag{ font-family:var(--font-mono); font-size:11px; color:var(--accent-2); }
+
+  .quote-mark{
+    font-family:var(--font-display);
+    font-size:clamp(48px,10vw,90px);
+    line-height:0.6;
+    color:var(--accent-glow);
+    display:block;
+    margin-bottom:6px;
+  }
+
+  .cta-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--white); color:#04060c;
+    font-family:var(--font-display); font-weight:600;
+    font-size:15px;
+    padding:16px 26px; border-radius:100px;
+    border:none; cursor:pointer;
+    box-shadow:0 0 0 1px rgba(255,255,255,0.4), 0 20px 50px -10px rgba(78,168,255,0.35);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .cta-btn:hover{ transform:translateY(-2px); }
+  .cta-btn svg{ width:16px; height:16px; }
+
+  .center-slide .slide-inner{ text-align:center; margin:0 auto; }
+  .center-slide .lede{ margin-left:auto; margin-right:auto; }
+
+  .grid-2x2{ display:grid; grid-template-columns:1fr; gap:14px; margin-top:22px; }
+  @media (min-width:760px){ .grid-2x2{ grid-template-columns:1fr 1fr; } }
+
+  .kpi-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:22px; }
+  @media (min-width:640px){ .kpi-grid{ grid-template-columns:repeat(3,1fr); } }
+  @media (min-width:1000px){ .kpi-grid{ grid-template-columns:repeat(4,1fr); } }
+  .kpi-card{
+    border:1px solid var(--border); border-radius:14px; padding:16px;
+    background:var(--panel);
+    min-height:96px;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .kpi-card .bar{ height:3px; border-radius:3px; background:rgba(255,255,255,0.08); position:relative; overflow:hidden; margin-bottom:10px; }
+  .kpi-card .bar::after{
+    content:""; position:absolute; inset:0; width:38%;
+    background:linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius:3px;
+  }
+  .kpi-card .name{ font-size:13px; font-weight:500; color:var(--white); }
+
+  .funnel{ display:flex; flex-direction:column; gap:8px; margin-top:22px; }
+  .funnel-step{
+    border:1px solid var(--border); border-radius:12px; padding:12px 18px;
+    background:var(--panel);
+    font-size:13.5px; color:var(--white);
+    display:flex; align-items:center; gap:10px;
+  }
+  .funnel-step .n{ font-family:var(--font-mono); color:var(--muted-2); font-size:11px; }
+
+  .footer-mark{
+    margin-top:34px; display:flex; align-items:center; gap:10px;
+    font-family:var(--font-mono); font-size:12px; color:var(--muted-2);
+  }
+
+  .scroll-cue{
+    position:absolute; bottom:calc(var(--nav-h) + 30px); left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    font-family:var(--font-mono); font-size:10px; letter-spacing:0.14em; color:var(--muted-2);
+    text-transform:uppercase;
+    animation:float 2.4s ease-in-out infinite;
+  }
+  @keyframes float{ 0%,100%{ transform:translate(-50%,0); } 50%{ transform:translate(-50%,6px); } }
+  @media (prefers-reduced-motion: reduce){ .scroll-cue{ animation:none; } }
+
+  .timeline{ margin-top:26px; display:flex; flex-direction:column; gap:0; }
+  .timeline-item{ display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--border-soft); }
+  .timeline-item:last-child{ border-bottom:none; }
+  .timeline-marker{ flex:0 0 auto; display:flex; flex-direction:column; align-items:center; }
+  .timeline-marker .num{
+    font-family:var(--font-mono); font-size:12px; color:var(--accent-2);
+    border:1px solid var(--border); border-radius:50%;
+    width:38px; height:38px; display:flex; align-items:center; justify-content:center;
+  }
+  .timeline-marker .line{ flex:1; width:1px; background:var(--border); margin-top:6px; }
+  .timeline-body h4{ font-size:15px; margin-bottom:8px; }
+  .timeline-body ul{ margin:0; padding-left:18px; color:var(--muted); font-size:13.5px; line-height:1.7; }
+
+  .radial-wrap{ margin-top:24px; }
+  .hub{
+    text-align:center; padding:22px; border:1px solid var(--border); border-radius:18px;
+    background:linear-gradient(180deg, rgba(78,168,255,0.08), transparent);
+    margin-bottom:16px;
+  }
+  .hub .name{ font-family:var(--font-display); font-size:clamp(16px,2.4vw,20px); }
+  .module-grid{ display:grid; grid-template-columns:1fr; gap:12px; }
+  @media (min-width:700px){ .module-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:1024px){ .module-grid{ grid-template-columns:repeat(3,1fr); } }
+  .module-card{ border:1px solid var(--border); border-radius:14px; padding:16px; background:var(--panel); }
+  .module-card .m-idx{ font-family:var(--font-mono); font-size:11px; color:var(--muted-2); }
+  .module-card h4{ font-size:14.5px; margin:6px 0 8px; color:var(--accent-2); }
+  .module-card p{ font-size:13px; color:var(--muted); line-height:1.55; }
+
+  .final-tag{
+    font-family:var(--font-display); font-size:clamp(15px,2.2vw,18px);
+    line-height:1.4; margin-top:18px; color:var(--white);
+  }
+
+  ::-webkit-scrollbar{ width:6px; }
+  ::-webkit-scrollbar-thumb{ background:rgba(255,255,255,0.15); border-radius:6px; }
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- SLIDE 1 — CAPA -->
+  <section class="slide center-slide" id="s1" data-title="Capa">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal" style="justify-content:center;">Diagnóstico estratégico + Plano de aceleração</p>
+      <h1 class="title-xl reveal d1" style="margin-top:22px;">SEMPER FIDELIS<br><span class="accent-text">Growth Transformation Plan</span></h1>
+      <p class="lede reveal d2" style="margin:22px auto 0;">Da capacidade de entregar<br>à capacidade de crescer.</p>
+      <div class="footer-mark reveal d3" style="justify-content:center; margin-top:46px;">
+        <span class="sq" style="width:7px;height:7px;background:var(--accent);display:inline-block;border-radius:2px;"></span>
+        ELEVRA DIGITAL
+      </div>
+    </div>
+    <div class="scroll-cue">role para começar<br>↓</div>
+  </section>
+
+  <!-- SLIDE 2 — A FRASE -->
+  <section class="slide" id="s2" data-title="A frase">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">Fávio, você mesmo identificou o ponto central</p>
+      <div class="panel panel-strong reveal d1" style="margin-top:24px; max-width:760px;">
+        <span class="quote-mark">“</span>
+        <p class="title-md" style="color:var(--white); font-weight:400; font-family:var(--font-body);">
+          Eu vejo que tenho uma excelente infraestrutura para produzir um ótimo trabalho e sinto que tenho potencial para me destacar dos meus concorrentes. Mesmo assim, ainda não consegui fazer isso.
+        </p>
+      </div>
+      <div class="reveal d2" style="margin-top:38px; max-width:640px;">
+        <p class="lede" style="color:var(--muted-2); text-decoration:line-through; text-decoration-color:rgba(255,255,255,0.15);">Talvez o problema não seja: “Como entregar um serviço melhor?”</p>
+        <p class="title-md reveal d3" style="margin-top:16px;">Talvez a pergunta correta seja:<br><span class="accent-text">“Como fazer o mercado certo perceber, escolher e continuar comprando da Semper Fidelis?”</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 — O PARADOXO -->
+  <section class="slide" id="s3" data-title="O paradoxo">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">O paradoxo atual</p>
+      <h2 class="title-lg reveal d1" style="margin-top:14px;">A empresa já está em vários canais. Mas o principal desafio continua sendo encontrar clientes qualificados.</h2>
+
+      <div class="check-grid reveal d2">
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Google Search</div>
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Social Media</div>
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Referrals</div>
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Google Ads</div>
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Meta Ads</div>
+        <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Website</div>
+      </div>
+
+      <p class="eyebrow reveal d3" style="margin-top:30px;">Mas...</p>
+      <div class="stat-grid reveal d3">
+        <div class="stat-card"><div class="label">Leads / mês</div><div class="value">0 – 10</div></div>
+        <div class="stat-card"><div class="label">CRM</div><div class="value">Planilhas</div></div>
+        <div class="stat-card"><div class="label">Follow-up</div><div class="value">Manual</div></div>
+        <div class="stat-card"><div class="label">SEO</div><div class="value">Básico</div></div>
+        <div class="stat-card"><div class="label">Uso de IA</div><div class="value">Não utilizada</div></div>
+        <div class="stat-card"><div class="label">Principal desafio</div><div class="value">Clientes qualificados</div></div>
+      </div>
+
+      <p class="lede reveal d4" style="margin-top:28px;">O problema não parece ser simplesmente ausência de atividade. O desafio é transformar diferentes atividades em um sistema conectado e mensurável.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 — DIAGNÓSTICO ELEVRA -->
+  <section class="slide" id="s4" data-title="Diagnóstico Elevra">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">O diagnóstico Elevra</p>
+      <h2 class="title-lg reveal d1" style="margin-top:14px;">Existe movimento. Mas ainda falta uma engenharia de crescimento.</h2>
+
+      <div class="flow horizontal reveal d2">
+        <div class="flow-node"><span class="idx">1</span><span class="txt">Tráfego</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-node"><span class="idx">2</span><span class="txt">Leads</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-node"><span class="idx">3</span><span class="txt">Qualificação</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-node"><span class="idx">4</span><span class="txt">Follow-up</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-node"><span class="idx">5</span><span class="txt">Proposta</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-node"><span class="idx">6</span><span class="txt">Venda</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-node"><span class="idx">7</span><span class="txt">Recorrência</span></div>
+      </div>
+
+      <div class="check-grid reveal d3" style="margin-top:30px;">
+        <div class="check-item">De onde vêm os melhores leads?</div>
+        <div class="check-item">Qual canal traz o cliente mais qualificado?</div>
+        <div class="check-item">Quanto tempo leva a resposta?</div>
+        <div class="check-item">Quantas tentativas de follow-up são realizadas?</div>
+        <div class="check-item">Quais oportunidades ficam paradas?</div>
+        <div class="check-item">Quais mensagens convertem melhor?</div>
+      </div>
+
+      <p class="lede reveal d4" style="margin-top:26px;">Sem dados conectados, decisões importantes podem estar sendo tomadas com informação incompleta.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 — O CUSTO INVISÍVEL -->
+  <section class="slide" id="s5" data-title="O custo invisível">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">O custo invisível</p>
+      <h2 class="title-lg reveal d1" style="margin-top:14px;">Nem toda oportunidade perdida parece uma oportunidade perdida.</h2>
+
+      <div class="funnel reveal d2">
+        <div class="funnel-step"><span class="n">01</span>Lead entra</div>
+        <div class="funnel-step" style="margin-left:10px;"><span class="n">02</span>Tempo de resposta</div>
+        <div class="funnel-step" style="margin-left:20px;"><span class="n">03</span>Qualificação</div>
+        <div class="funnel-step" style="margin-left:30px;"><span class="n">04</span>Follow-up</div>
+        <div class="funnel-step" style="margin-left:40px;"><span class="n">05</span>Orçamento</div>
+        <div class="funnel-step" style="margin-left:50px;"><span class="n">06</span>Decisão</div>
+        <div class="funnel-step" style="margin-left:60px;"><span class="n">07</span>Reativação</div>
+      </div>
+
+      <div class="panel reveal d3" style="margin-top:24px;">
+        <p class="panel-head"><span class="tag">Hipóteses a investigar</span></p>
+        <ul class="col-list before">
+          <li>Oportunidades sem prioridade clara</li>
+          <li>Follow-up dependente de memória</li>
+          <li>Histórico disperso</li>
+          <li>Dificuldade para identificar o melhor canal</li>
+          <li>Campanhas sem visão integrada do pipeline</li>
+          <li>Oportunidades antigas sem reativação</li>
+          <li>Dificuldade para medir o caminho completo até a venda</li>
+        </ul>
+      </div>
+
+      <p class="lede reveal d4" style="margin-top:24px;">Antes de investir simplesmente em “mais leads”, precisamos entender e melhorar o caminho que transforma um lead em receita.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 — MUDANÇA DE MODELO -->
+  <section class="slide" id="s6" data-title="Mudança de modelo">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">A mudança de modelo</p>
+      <h2 class="title-lg reveal d1" style="margin-top:14px;">O objetivo não é apenas vender mais serviços de US$ 250. O objetivo é construir um caminho para a recorrência.</h2>
+
+      <div class="two-col reveal d2">
+        <div class="panel">
+          <p class="panel-head"><span class="tag">Modelo transacional</span></p>
+          <div class="flow">
+            <div class="flow-node"><span class="idx">A</span><span class="txt">Cliente procura</span></div>
+            <div class="flow-connector"></div>
+            <div class="flow-node"><span class="idx">B</span><span class="txt">Serviço</span></div>
+            <div class="flow-connector"></div>
+            <div class="flow-node"><span class="idx">C</span><span class="txt">Pagamento</span></div>
+            <div class="flow-connector"></div>
+            <div class="flow-node"><span class="idx">D</span><span class="txt">Fim da relação</span></div>
+            <div class="flow-connector"></div>
+            <div class="flow-node"><span class="idx">E</span><span class="txt">Nova busca por outro cliente</span></div>
+          </div>
+        </div>
+        <div class="panel panel-strong">
+          <p class="panel-head"><span class="tag" style="color:var(--accent-2);">Modelo de crescimento</span></p>
+          <div class="flow">
+            <div class="flow-node"><span class="idx">1</span><span class="txt">Aquisição</span></div>
+            <div class="flow-connector"></div>
+            <div class="flow-node"><span class="idx">2</span><span class="txt">Qualificação</span></div>
+            <div class="flow-connector"></div>
+            <div class="flow-node"><span class="idx">3</span><span class="txt">Relacionamento</span></div>
+            <div class="flow-connector"></div>
+            <div class="flow-node"><span class="idx">4</span><span class="txt">Proposta</span></div>
+            <div class="flow-connector"></div>
+            <div class="flow-node"><span class="idx">5</span><span class="txt">Conversão</span></div>
+            <div class="flow-connector"></div>
+            <div class="flow-node"><span class="idx">6</span><span class="txt">Recorrência</span></div>
+            <div class="flow-connector"></div>
+            <div class="flow-node"><span class="idx">7</span><span class="txt">Previsibilidade</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal d3" style="margin-top:22px; text-align:center; border-color:var(--accent-glow);">
+        <p class="eyebrow" style="justify-content:center;">Visão de Fávio</p>
+        <p class="title-md" style="margin-top:10px;">8–12 clientes comerciais com trabalhos regulares</p>
+      </div>
+
+      <p class="lede reveal d4" style="margin-top:22px;">Uma visão de receita recorrente exige uma estratégia de aquisição e relacionamento diferente da simples busca por trabalhos pontuais.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 — O SISTEMA -->
+  <section class="slide" id="s7" data-title="O sistema">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">O sistema</p>
+      <h2 class="title-lg reveal d1" style="margin-top:14px;">Semper Fidelis Growth Engine</h2>
+
+      <div class="radial-wrap reveal d2">
+        <div class="hub"><p class="eyebrow" style="justify-content:center;">Núcleo</p><p class="name">Growth Engine</p></div>
+        <div class="module-grid">
+          <div class="module-card"><span class="m-idx">01</span><h4>Targeting</h4><p>Identificar quais perfis de oportunidade apresentam melhor combinação entre demanda, potencial de recorrência e capacidade de atendimento.</p></div>
+          <div class="module-card"><span class="m-idx">02</span><h4>Acquisition</h4><p>Criar uma combinação inteligente de canais de intenção, prospecção direcionada, reativação e mídia.</p></div>
+          <div class="module-card"><span class="m-idx">03</span><h4>Qualification</h4><p>Separar contatos de oportunidades reais.</p></div>
+          <div class="module-card"><span class="m-idx">04</span><h4>CRM</h4><p>Criar pipeline visível e organizado.</p></div>
+          <div class="module-card"><span class="m-idx">05</span><h4>Follow-up</h4><p>Construir cadências para reduzir oportunidades esquecidas.</p></div>
+          <div class="module-card"><span class="m-idx">06</span><h4>Data Intelligence</h4><p>Medir origem, qualidade, resposta, conversão e evolução.</p></div>
+        </div>
+      </div>
+
+      <p class="title-md reveal d3" style="margin-top:28px; font-family:var(--font-body); font-weight:400; color:var(--muted);">A Elevra não quer apenas gerar mais movimento.<br><span class="accent-text" style="font-family:var(--font-display); font-weight:600;">Queremos descobrir quais movimentos geram crescimento.</span></p>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 — ESTRATÉGIA DE AQUISIÇÃO -->
+  <section class="slide" id="s8" data-title="Estratégia de aquisição">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">Estratégia de aquisição</p>
+      <h2 class="title-lg reveal d1" style="margin-top:14px;">Quatro motores. Um único sistema.</h2>
+
+      <div class="grid-2x2 reveal d2">
+        <div class="panel">
+          <p class="panel-head"><span class="tag">Motor 1</span><h3>Aquisição direcionada</h3></p>
+          <ul class="col-list before">
+            <li>Capacidade operacional</li>
+            <li>Potencial de recorrência</li>
+            <li>Qualidade da oportunidade</li>
+            <li>Velocidade de decisão</li>
+            <li>Custo de aquisição</li>
+            <li>Taxa de resposta</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p class="panel-head"><span class="tag">Motor 2</span><h3>Demanda de alta intenção</h3></p>
+          <ul class="col-list before">
+            <li>Campanhas e palavras-chave</li>
+            <li>Intenção e localização</li>
+            <li>Mensagens e landing pages</li>
+            <li>Formulários</li>
+            <li>Tracking e conversões</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p class="panel-head"><span class="tag">Motor 3</span><h3>Follow-up e reativação</h3></p>
+          <ul class="col-list before">
+            <li>Leads atuais</li>
+            <li>Oportunidades antigas</li>
+            <li>Orçamentos não convertidos</li>
+            <li>Clientes que possam voltar a comprar</li>
+            <li>Contatos sem continuidade</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p class="panel-head"><span class="tag">Motor 4</span><h3>Autoridade e remarketing</h3></p>
+          <ul class="col-list before">
+            <li>Gerar confiança</li>
+            <li>Demonstrar capacidade</li>
+            <li>Reforçar diferenciação</li>
+            <li>Manter presença durante a decisão</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 — IA E AUTOMAÇÃO -->
+  <section class="slide" id="s9" data-title="IA e automação">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">IA e automação</p>
+      <h2 class="title-lg reveal d1" style="margin-top:14px;">Para uma operação solo, eficiência também é crescimento.</h2>
+
+      <div class="two-col reveal d2">
+        <div class="panel">
+          <p class="panel-head"><span class="tag">Antes</span></p>
+          <ul class="col-list before">
+            <li>Responder manualmente</li>
+            <li>Lembrar follow-ups</li>
+            <li>Buscar informações em planilhas</li>
+            <li>Escrever mensagens repetitivas</li>
+            <li>Organizar oportunidades manualmente</li>
+            <li>Tentar lembrar quem precisa de retorno</li>
+          </ul>
+        </div>
+        <div class="panel panel-strong">
+          <p class="panel-head"><span class="tag" style="color:var(--accent-2);">Depois da estrutura</span></p>
+          <ul class="col-list after">
+            <li>Leads organizados</li>
+            <li>Follow-ups programados</li>
+            <li>Histórico centralizado</li>
+            <li>Respostas assistidas</li>
+            <li>Priorização de oportunidades</li>
+            <li>Pipeline visível e dados para decisão</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="lede reveal d3" style="margin-top:24px;">A IA não entra para substituir o relacionamento de Fávio com seus clientes. Ela entra para aumentar a capacidade de uma operação solo, sem exigir que Fávio se transforme em uma equipe de dez pessoas.</p>
+
+      <div class="reveal d4" style="margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="chip"><span class="dot"></span>Classificação de leads</span>
+        <span class="chip"><span class="dot"></span>Apoio a respostas</span>
+        <span class="chip"><span class="dot"></span>Follow-up</span>
+        <span class="chip"><span class="dot"></span>Lembretes</span>
+        <span class="chip"><span class="dot"></span>Organização</span>
+        <span class="chip"><span class="dot"></span>Resumo de conversas</span>
+        <span class="chip"><span class="dot"></span>Apoio a propostas</span>
+        <span class="chip"><span class="dot"></span>Análise de padrões</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 — SPRINT DE 20 DIAS -->
+  <section class="slide" id="s10" data-title="Sprint de 20 dias">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">Growth Sprint</p>
+      <h2 class="title-lg reveal d1" style="margin-top:14px;">20 dias para construir a primeira versão da máquina.</h2>
+
+      <div class="timeline reveal d2">
+        <div class="timeline-item">
+          <div class="timeline-marker"><span class="num">1–3</span><span class="line"></span></div>
+          <div class="timeline-body"><h4>Diagnóstico e inteligência</h4><ul><li>Auditoria dos canais</li><li>Análise da jornada</li><li>Revisão do tracking</li><li>Mapeamento do processo comercial</li><li>Identificação de gargalos e baseline</li></ul></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker"><span class="num">4–6</span><span class="line"></span></div>
+          <div class="timeline-body"><h4>Infraestrutura</h4><ul><li>Estruturação do CRM e pipeline</li><li>Scripts e cadências</li><li>Automações prioritárias</li><li>Organização das ofertas e mensagens</li></ul></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker"><span class="num">7–10</span><span class="line"></span></div>
+          <div class="timeline-body"><h4>Ativação</h4><ul><li>Início das estratégias de aquisição</li><li>Ativação das prioridades</li><li>Prospecção direcionada e reativação</li><li>Coleta de dados</li></ul></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker"><span class="num">11–14</span><span class="line"></span></div>
+          <div class="timeline-body"><h4>Aprendizado</h4><ul><li>Análise das respostas e da qualidade</li><li>Ajuste de mensagens, públicos e canais</li><li>Segunda onda de testes</li></ul></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker"><span class="num">15–17</span><span class="line"></span></div>
+          <div class="timeline-body"><h4>Conversão</h4><ul><li>Priorização das oportunidades</li><li>Follow-up e acompanhamento</li><li>Análise das objeções</li><li>Otimização comercial</li></ul></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker"><span class="num">18–20</span></div>
+          <div class="timeline-body"><h4>Intelligence loop</h4><ul><li>Análise dos dados</li><li>Identificação dos sinais mais fortes</li><li>Documentação dos aprendizados</li><li>Plano de 30–60 dias</li></ul></div>
+        </div>
+      </div>
+
+      <p class="title-md reveal d3" style="margin-top:26px; font-weight:400; font-family:var(--font-body); color:var(--muted);">20 dias não para “fazer marketing”.<br><span class="accent-text" style="font-family:var(--font-display); font-weight:600;">20 dias para construir, ativar e começar a aprender com um sistema real.</span></p>
+    </div>
+  </section>
+
+  <!-- SLIDE 11 — ANTES E DEPOIS -->
+  <section class="slide" id="s11" data-title="Antes e depois">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">A transformação proposta</p>
+      <h2 class="title-lg reveal d1" style="margin-top:14px;">De atividades dispersas a um sistema com direção.</h2>
+
+      <div class="two-col reveal d2">
+        <div class="panel">
+          <p class="panel-head"><span class="tag">Antes da estrutura</span></p>
+          <ul class="col-list before">
+            <li>Canais separados</li>
+            <li>CRM em planilhas</li>
+            <li>Follow-up manual</li>
+            <li>Baixa previsibilidade</li>
+            <li>Pouca clareza sobre origem e qualidade</li>
+            <li>Dificuldade em priorizar oportunidades</li>
+            <li>Processos dependentes do proprietário</li>
+            <li>Competição vista como grande barreira</li>
+            <li>Decisões com dados limitados</li>
+          </ul>
+        </div>
+        <div class="panel panel-strong">
+          <p class="panel-head"><span class="tag" style="color:var(--accent-2);">Com o sistema implementado</span></p>
+          <ul class="col-list after">
+            <li>Aquisição estruturada</li>
+            <li>Pipeline organizado</li>
+            <li>Follow-up sistematizado</li>
+            <li>Origem dos leads rastreada</li>
+            <li>Critérios de qualificação</li>
+            <li>Testes documentados e dados por canal</li>
+            <li>Oportunidades visíveis</li>
+            <li>Processo de reativação</li>
+            <li>Indicadores de conversão</li>
+            <li>Base para decisões de investimento</li>
+            <li>Caminho estruturado para buscar recorrência</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12 — O QUE SERÁ MEDIDO -->
+  <section class="slide" id="s12" data-title="O que será medido">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">Data intelligence</p>
+      <h2 class="title-lg reveal d1" style="margin-top:14px;">Crescimento sem medição é apenas movimento.</h2>
+
+      <div class="kpi-grid reveal d2">
+        <div class="kpi-card"><div class="bar"></div><div class="name">Leads por canal</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Custo por lead</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Leads qualificados</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Tempo de resposta</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Taxa de resposta</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Oportunidades geradas</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Reuniões agendadas</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Propostas enviadas</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Taxa de fechamento</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Ticket médio</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Receita atribuída</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Pipeline ativo</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Recorrência</div></div>
+        <div class="kpi-card"><div class="bar"></div><div class="name">Retorno sobre aquisição</div></div>
+      </div>
+
+      <div class="reveal d3" style="margin-top:26px; display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="chip">O que está funcionando?</span>
+        <span class="chip">O que não está?</span>
+        <span class="chip">Onde perdemos oportunidades?</span>
+        <span class="chip">Onde investir mais?</span>
+        <span class="chip">O que parar de fazer?</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13 — A DECISÃO -->
+  <section class="slide center-slide" id="s13" data-title="A decisão">
+    <div class="ambient"></div><div class="grid-lines"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal" style="justify-content:center;">Fávio</p>
+      <h2 class="title-lg reveal d1" style="margin-top:16px; max-width:760px; margin-left:auto; margin-right:auto;">
+        Você já construiu a capacidade de entregar um bom trabalho.<br>
+        <span class="accent-text">Agora precisamos construir a capacidade de transformar essa qualidade em crescimento.</span>
+      </h2>
+
+      <div class="panel reveal d2" style="margin:30px auto 0; max-width:520px; border-color:var(--accent-glow);">
+        <p class="eyebrow" style="justify-content:center;">A visão</p>
+        <p class="title-md" style="margin-top:10px;">8–12 clientes comerciais com trabalhos regulares</p>
+      </div>
+
+      <div class="reveal d3" style="margin-top:26px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+        <span class="chip">Estratégia</span>
+        <span class="chip">Aquisição</span>
+        <span class="chip">CRM</span>
+        <span class="chip">Follow-up</span>
+        <span class="chip">Automação</span>
+        <span class="chip">Dados</span>
+      </div>
+
+      <p class="reveal d3" style="margin-top:30px; font-family:var(--font-mono); letter-spacing:0.08em; color:var(--muted); font-size:13px;">SEMPER FIDELIS &nbsp;×&nbsp; ELEVRA DIGITAL</p>
+
+      <p class="final-tag reveal d4">“Transformamos movimento em inteligência.<br>Inteligência em crescimento.”</p>
+
+      <button class="cta-btn reveal d4" style="margin-top:30px;" onclick="document.getElementById('deck').scrollTo({top:0,behavior:'smooth'})">
+        Vamos construir o sistema
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<div id="dotrail"></div>
+
+<nav id="navbar">
+  <div class="brand-mini"><span class="sq"></span>ELEVRA</div>
+  <div class="track-wrap">
+    <div class="track"><div class="track-fill" id="trackFill"></div></div>
+    <div class="counter" id="counter"><b>01</b> / 13</div>
+  </div>
+  <div class="nav-btns">
+    <button class="nav-btn" id="prevBtn" aria-label="Slide anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <button class="nav-btn" id="nextBtn" aria-label="Próximo slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var counter = document.getElementById('counter');
+  var trackFill = document.getElementById('trackFill');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var dotrail = document.getElementById('dotrail');
+  var current = 0;
+
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.className = 'dotrail-btn' + (i === 0 ? ' active' : '');
+    b.setAttribute('aria-label', 'Ir para slide ' + (i+1));
+    b.addEventListener('click', function(){ s.scrollIntoView({behavior:'smooth'}); });
+    dotrail.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(dotrail.children);
+
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+
+  function setActive(i){
+    current = i;
+    counter.innerHTML = '<b>' + pad(i+1) + '</b> / ' + total;
+    trackFill.style.width = ((i+1)/total*100) + '%';
+    dots.forEach(function(d, di){ d.classList.toggle('active', di === i); });
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === total - 1;
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var idx = slides.indexOf(entry.target);
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        if(entry.intersectionRatio > 0.55){ setActive(idx); }
+      }
+    });
+  }, { root: deck, threshold: [0, 0.55, 1] });
+
+  slides.forEach(function(s){ io.observe(s); });
+
+  prevBtn.addEventListener('click', function(){
+    if(current > 0) slides[current-1].scrollIntoView({behavior:'smooth'});
+  });
+  nextBtn.addEventListener('click', function(){
+    if(current < total-1) slides[current+1].scrollIntoView({behavior:'smooth'});
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown'){
+      e.preventDefault();
+      if(current < total-1) slides[current+1].scrollIntoView({behavior:'smooth'});
+    } else if(e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp'){
+      e.preventDefault();
+      if(current > 0) slides[current-1].scrollIntoView({behavior:'smooth'});
+    }
+  });
+
+  setActive(0);
+})();
+</script>
+
+</body>
+</html>
